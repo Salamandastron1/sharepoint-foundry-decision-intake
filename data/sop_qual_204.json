@@ -1,0 +1,98 @@
+{
+  "sop_id": "SOP-QUAL-204",
+  "version": "3.2",
+  "title": "Biologics Stability & Deviation Sample Intake Standard Operating Procedure",
+  "domain": "biologics_quality_intake",
+  "required_sections": [
+    "DOCUMENT HEADER",
+    "SAMPLE & STUDY IDENTIFICATION",
+    "STORAGE & CHAIN OF CUSTODY",
+    "DEVIATION / OBSERVATION SUMMARY",
+    "REQUESTED ANALYTICAL TESTING & JUSTIFICATION"
+  ],
+  "field_patterns": {
+    "study_id": "^BIO-\\d{4}-[A-Z]{2,4}-\\d{2}$",
+    "lot_number": "^LOT-202\\d-[0-9A-Z]{4,6}$",
+    "collection_date": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "forbidden_placeholders": [
+    "TBD",
+    "N/A",
+    "TO BE DETERMINED",
+    "UNKNOWN",
+    "PENDING",
+    "ASDF",
+    "INSERT HERE"
+  ],
+  "rules": [
+    {
+      "rule_id": "sop_204_r1_identifiers",
+      "section": "Section 4.1 - Sample & Study Identification",
+      "description": "Submission must contain a valid Study ID (format BIO-NNNN-XXXX-NN), Lot Number (LOT-202X-XXXX), ISO-8601 Collection Date (YYYY-MM-DD), and Submitter Name/Role matching an active registered study in reference_lookup when study_id is looked up.",
+      "true_criteria": "Study ID, Lot Number, ISO-8601 date, and submitter role are all explicitly present in valid syntax and match active study metadata in reference_lookup (if present).",
+      "false_criteria": "Any identifier or collection date is missing, uses invalid date/ID formatting, or contradicts active study status/compound in reference_lookup.",
+      "remediation_action": "fix_format",
+      "remediation_template": "Provide a valid active Study ID (BIO-NNNN-XXXX-NN), Lot Number (LOT-202X-XXXX), ISO-8601 Collection Date (YYYY-MM-DD), and Submitter Name/Role matching the registered study protocol."
+    },
+    {
+      "rule_id": "sop_204_r2_cold_chain",
+      "section": "Section 4.2 - Storage & Chain of Custody",
+      "description": "Numeric storage temperature in degrees Celsius (C or degC), excursion duration in minutes or hours (0 min if no excursion), and seal integrity status (Intact or Breached) must be explicitly recorded.",
+      "true_criteria": "Specifies exact numeric temperature in Celsius, numeric excursion duration with time unit, and explicit seal status (Intact or Breached).",
+      "false_criteria": "Omits numeric temperature, uses non-Celsius or missing units, omits excursion duration, or leaves seal status blank/placeholder.",
+      "remediation_action": "provide_missing",
+      "remediation_template": "Record exact storage temperature in degrees Celsius (for example, 4.2 C or -78.5 C), exact excursion duration in minutes/hours (0 min if none), and container seal integrity (Intact or Breached)."
+    },
+    {
+      "rule_id": "sop_204_r3_observation_specificity",
+      "section": "Section 4.3 - Deviation / Observation Summary",
+      "description": "Observation narrative must state concrete physical/analytical observations, exact timestamps or timeline relative to sampling, affected vial/container count, and immediate containment actions taken.",
+      "true_criteria": "Narrative provides specific observable phenomena, timeline/timestamps, exact affected unit counts, and immediate containment steps.",
+      "false_criteria": "Narrative is vague, generic (for example, 'looked weird' or 'issue noticed'), lacks unit counts/timestamps, or contains placeholder text.",
+      "remediation_action": "expand_detail",
+      "remediation_template": "Expand the Observation Summary with concrete physical measurements/appearance, timeline relative to sampling, number of vials/containers affected, and immediate containment actions taken."
+    },
+    {
+      "rule_id": "sop_204_r4_analytical_justification",
+      "section": "Section 4.4 - Requested Analytical Testing & Justification",
+      "description": "Must specify at least one named compendial/validated assay (for example, SEC-HPLC, CE-SDS, Limulus Amebocyte Lysate endotoxin, subvisible particulates USP <788>), target turnaround priority, and scientific rationale linking the assay to the observation.",
+      "true_criteria": "Names specific validated analytical assay(s), turnaround tier, and clear scientific rationale tied to the observation.",
+      "false_criteria": "Requests generic testing (for example, 'test everything' or 'check quality') without named assays or omits scientific justification.",
+      "remediation_action": "expand_detail",
+      "remediation_template": "Specify exact validated analytical assay codes (for example, SEC-HPLC purity, USP <788> particulates), turnaround priority (Routine or Urgent-GMP), and scientific rationale connecting each assay to the observed condition."
+    }
+  ],
+  "usefulness_rubric": [
+    "Level 0 - Unusable: Missing core facts, relies on placeholders, or provides vague one-line statements that laboratory staff cannot execute.",
+    "Level 1 - Deficient: Contains partial sample context but lacks quantitative storage conditions, specific observation details, or named analytical assays.",
+    "Level 2 - Acceptable: Supplies all mandatory identifiers, quantitative cold-chain telemetry, clear observation timeline, and actionable assay requests meeting SOP-QUAL-204.",
+    "Level 3 - Gold Standard: Matches the gold-standard exemplar in precision, including exact instrument/logger IDs, vial counts, quantitative measurements, protocol dose alignment, and assay-to-hypothesis mapping."
+  ],
+  "gold_standard_reference": "DOCUMENT HEADER\nForm: SOP-QUAL-204 Biologics Sample Intake Record\nSubmitter: Dr. Elena Rostova, Senior Stability Scientist, Northbridge Biologics QC\n\nSAMPLE & STUDY IDENTIFICATION\nStudy ID: BIO-7842-BIO-01\nCompound: BIO-7842 (Anti-IL23 Monoclonal Antibody, 100 mg/mL)\nLot Number: LOT-2026-9941A\nCollection Date: 2026-12-07\nSample Quantity: 6 x 2.0 mL Type I borosilicate glass vials\n\nSTORAGE & CHAIN OF CUSTODY\nTarget Storage Condition: 2.0 C to 8.0 C\nObserved Logger Temperature: 11.4 C peak ( calibrated logger ID ELPRO-8831 )\nExcursion Duration: 47 minutes during controlled cold-room transfer at Building 14\nTamper-Evident Seal Status: Intact across all 6 vials\n\nDEVIATION / OBSERVATION SUMMARY\nOn 2026-12-07 between 08:15 UTC and 09:02 UTC, pallet transfer staging held Lot LOT-2026-9941A at 11.4 C peak (3.4 C above the 8.0 C upper limit) for 47 minutes. Visual inspection under 3,000 lux Tyndall illumination across 6 retention vials showed clear, colorless-to-slightly-opalescent solution with zero visible particulates, fibers, or turbidity shifts. All 6 vials were immediately quarantined at 4.6 C in Chamber QC-04 at 09:05 UTC.\n\nREQUESTED ANALYTICAL TESTING & JUSTIFICATION\n1. SEC-HPLC (Size-Exclusion High-Performance Liquid Chromatography, Method TM-410): Quantify High-Molecular-Weight (HMW) soluble aggregates against <= 1.5% specification following thermal excursion.\n2. USP <788> Light Obscuration Subvisible Particulates: Verify >= 10 um and >= 25 um particle counts remain within release acceptance limits.\nTurnaround Priority: Urgent-GMP (48-hour stability disposition window prior to clinical site release).",
+  "reference_studies": {
+    "BIO-7842-BIO-01": {
+      "study_id": "BIO-7842-BIO-01",
+      "compound": "BIO-7842",
+      "modality": "Monoclonal Antibody",
+      "concentration": "100 mg/mL",
+      "target_storage_c": "2.0 C to 8.0 C",
+      "status": "ACTIVE"
+    },
+    "BIO-5510-CAR-02": {
+      "study_id": "BIO-5510-CAR-02",
+      "compound": "BIO-5510",
+      "modality": "Autologous Cell Therapy",
+      "concentration": "2.5e6 cells/mL",
+      "target_storage_c": "-150.0 C vapor phase LN2",
+      "status": "ACTIVE"
+    },
+    "BIO-1009-OLD-01": {
+      "study_id": "BIO-1009-OLD-01",
+      "compound": "BIO-1009",
+      "modality": "Peptide",
+      "concentration": "10 mg/mL",
+      "target_storage_c": "-20.0 C",
+      "status": "CLOSED_TERMINATED"
+    }
+  }
+}
