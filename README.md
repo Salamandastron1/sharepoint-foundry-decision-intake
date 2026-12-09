@@ -2,6 +2,9 @@
 
 Reference starter repository for evaluating Portable Document Format (PDF) documents uploaded to a Microsoft SharePoint Document Library against a Standard Operating Procedure (SOP) and gold-standard reference document using `Microsoft-Decision-1.1` in Microsoft Foundry (`POST <endpoint>/providers/microsoft/v1/systemone`), generating structured error and expansion instructions when a document is rejected, and appending a formatted `APPROVED` or `NOT APPROVED` verdict page back onto the SharePoint PDF.
 
+- Partner setup & architecture handoff guide: [docs/PARTNER_HANDOFF.md](./docs/PARTNER_HANDOFF.md)
+- Service specification: [spec.md](./spec.md)
+
 ---
 
 ## 1. Architecture Overview

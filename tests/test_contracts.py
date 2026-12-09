@@ -38,3 +38,17 @@ def test_strict_remediation_schema_disallows_additional_properties(
     node = node_getter(schema)
     assert node["additionalProperties"] is False
     assert node["required"] == expected_required
+
+
+def test_partner_handoff_doc_covers_setup_runbook_and_no_ai_punctuation() -> None:
+    handoff_path = SOP_PATH.parents[1] / "docs" / "PARTNER_HANDOFF.md"
+    content = handoff_path.read_text(encoding="utf-8")
+    for required in [
+        "/providers/microsoft/v1/systemone",
+        "Sites.Selected",
+        "az cognitiveservices account deployment create",
+        "Unity Catalog",
+    ]:
+        assert required in content
+    for forbidden in ["\u2014", "\u2013", "\u2018", "\u2019", "\u201c", "\u201d"]:
+        assert forbidden not in content
